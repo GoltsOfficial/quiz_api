@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Интерактивная подготовка к собеседованию по FastAPI — быстрые тесты по роадмапу">
+  <title>FastAPI Roadmap — практика и тесты</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="FastAPI Roadmap"><span class="brand-mark">‹</span> fast<span>api</span><span class="brand-mark">›</span></a>
+    <nav>
+      <a href="#roadmap">Roadmap</a>
+      <a href="#practice">Тесты</a>
+      <a href="#stats">Прогресс</a>
+    </nav>
+    <div class="top-actions">
+      <span class="status-dot"></span>
+      <span id="headerProgress">0% выполнено</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="intro">
+      <div class="eyebrow">ПЛАН ПОДГОТОВКИ К СОБЕСЕДОВАНИЮ</div>
+      <h1>FastAPI <span>Roadmap</span></h1>
+      <p>Быстрые тесты по каждой теме: теория, код и мгновенные объяснения. Прогресс сохраняется в браузере.</p>
+      <div class="intro-meta">
+        <span class="pill">102 вопроса · 35 тем</span>
+        <span class="pill soft-pill">Локально · без регистрации</span>
+        <span class="muted">Клавиши A–D — ответ, ← → — навигация</span>
+      </div>
+    </section>
+
+    <section class="roadmap-section" id="roadmap">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">ТВОЙ МАРШРУТ</div>
+          <h2>Карта знаний</h2>
+        </div>
+        <div class="heading-actions">
+          <button class="ghost-button" id="allTopicsBtn" title="Все 102 вопроса подряд">Весь банк</button>
+          <div class="progress-label"><strong id="roadmapProgress">0%</strong><span>пройдено</span></div>
+        </div>
+      </div>
+      <div class="progress-track"><div id="roadmapBar"></div></div>
+      <div class="roadmap" id="roadmapMap">
+        <div class="side side-left" id="leftTopics"></div>
+        <div class="spine">
+          <div class="spine-line"></div>
+          <div class="main-node active-node" data-group="Основы FastAPI">
+            <span class="node-index">01</span>
+            <strong>Основы FastAPI</strong>
+            <small>Фундамент API</small>
+          </div>
+          <div class="main-node" data-group="Продвинутые темы">
+            <span class="node-index">02</span>
+            <strong>Продвинутые темы</strong>
+            <small>Механизмы приложения</small>
+          </div>
+          <div class="main-node" data-group="Интеграции">
+            <span class="node-index">03</span>
+            <strong>Интеграции</strong>
+            <small>БД, авторизация, кеш</small>
+          </div>
+          <div class="main-node" data-group="Тестирование">
+            <span class="node-index">04</span>
+            <strong>Тестирование</strong>
+            <small>Проверка API</small>
+          </div>
+          <div class="main-node" data-group="Развертывание">
+            <span class="node-index">05</span>
+            <strong>Развертывание</strong>
+            <small>Запуск в production</small>
+          </div>
+          <div class="main-node" data-group="Лучшие практики">
+            <span class="node-index">06</span>
+            <strong>Лучшие практики</strong>
+            <small>Архитектура и качество</small>
+          </div>
+        </div>
+        <div class="side side-right" id="rightTopics"></div>
+      </div>
+      <div class="roadmap-note">
+        <span class="note-icon">i</span>
+        <span>Кликни тему справа/слева — короткий тест по ней. Центральный блок — весь раздел целиком. Зелёная галочка — тема закрыта.</span>
+      </div>
+    </section>
+
+    <section class="practice-section" id="practice">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">ПРОВЕРКА ЗНАНИЙ</div>
+          <h2 id="testHeading">Эндпоинты</h2>
+        </div>
+        <div class="heading-actions">
+          <span class="pill green-pill" id="poolProgress">0/0</span>
+          <span class="pill green-pill" id="questionCounter">0 вопросов</span>
+        </div>
+      </div>
+      <div class="test-layout">
+        <aside class="test-sidebar">
+          <div class="sidebar-title">Формат</div>
+          <div class="type-key"><span class="key-dot theory-dot"></span> Теория</div>
+          <div class="type-key"><span class="key-dot code-dot"></span> Практика и код</div>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-title">Подсказки</div>
+          <div class="hint-list">
+            <div><kbd>A</kbd>–<kbd>D</kbd> ответ</div>
+            <div><kbd>←</kbd> <kbd>→</kbd> навигация</div>
+          </div>
+          <div class="sidebar-divider"></div>
+          <div class="sidebar-title">Результат</div>
+          <div class="score-mini"><strong id="sideScore">—</strong><span>правильных всего</span></div>
+          <button class="ghost-button full" id="restartBtn">Сбросить тему</button>
+          <button class="ghost-button full danger-ghost" id="resetAllBtn">Сбросить всё</button>
+        </aside>
+
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-topline">
+            <span id="questionType" class="question-type">ТЕОРИЯ</span>
+            <span id="questionNumber">Вопрос 01 / 00</span>
+          </div>
+          <div class="quiz-progress"><div id="quizBar"></div></div>
+          <h3 id="questionText"></h3>
+          <pre class="code-block" id="questionCode" hidden><code></code></pre>
+          <div class="options" id="options"></div>
+          <div class="answer-feedback" id="feedback" hidden></div>
+          <div class="quiz-footer">
+            <button class="ghost-button" id="prevBtn">← Назад</button>
+            <span id="answeredLabel">Выбери вариант ответа</span>
+            <button class="primary-button" id="nextBtn" disabled>Следующий →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-section" id="stats">
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">ТВОЯ ДИНАМИКА</div>
+          <h2>Прогресс обучения</h2>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card"><span>Отвечено</span><strong id="statAnswered">0</strong><small>из 102 вопросов</small></div>
+        <div class="stat-card"><span>Правильно</span><strong id="statCorrect">0</strong><small>верных ответов</small></div>
+        <div class="stat-card"><span>Точность</span><strong id="statAccuracy">0%</strong><small>от отвеченных</small></div>
+      </div>
+    </section>
+
+    <footer>
+      <span>FASTAPI ROADMAP</span>
+      <span>Практика важнее заучивания определений.</span>
+    </footer>
+  </main>
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
